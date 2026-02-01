@@ -1,0 +1,258 @@
+/* Responsive Styles */
+
+/* Large Tablets and Small Desktops */
+@media (max-width: 1024px) {
+    :root {
+        --card-width: 300px;
+    }
+
+    .header-container {
+        gap: 16px;
+    }
+
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+    .main-nav {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .premium-btn {
+        display: none;
+    }
+}
+
+/* Small Tablets */
+@media (max-width: 768px) {
+    :root {
+        --card-width: 280px;
+    }
+
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .latest-news {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .featured-image {
+        height: 200px;
+    }
+
+    .carousel-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 576px) {
+    :root {
+        --header-height: 44px;
+        --ticker-height: 32px;
+        --card-width: 260px;
+    }
+
+    html {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-container {
+        padding: 0 12px;
+    }
+
+    .ticker-container {
+        padding: 0 12px;
+    }
+
+    .ticker-label {
+        font-size: 10px;
+        padding-right: 10px;
+    }
+
+    .ticker-items {
+        padding: 0 10px;
+    }
+
+    .ticker-item {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    .matches-section {
+        padding: 0 8px;
+    }
+
+    .matches-carousel {
+        gap: 4px;
+    }
+
+    .carousel-btn {
+        width: 28px;
+        height: 28px;
+    }
+
+    .carousel-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .match-banner {
+        height: 120px;
+    }
+
+    .match-info {
+        padding: 10px 12px;
+    }
+
+    .team-name {
+        font-size: 12px;
+    }
+
+    .team-score {
+        font-size: 12px;
+    }
+
+    .match-action-btn {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .quick-access {
+        padding: 12px;
+    }
+
+    .quick-access-pills {
+        gap: 8px;
+    }
+
+    .quick-pill {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .news-section {
+        padding: 12px 8px;
+    }
+
+    .latest-news {
+        padding: 12px;
+    }
+
+    .featured-news {
+        padding: 12px;
+    }
+
+    .featured-image {
+        height: 180px;
+    }
+
+    .featured-title {
+        font-size: 13px;
+    }
+
+    .page-section {
+        margin: 12px 8px;
+        padding: 16px;
+    }
+
+    .page-title {
+        font-size: 16px;
+    }
+
+    .modal-content {
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .modal {
+        padding: 0;
+    }
+
+    .modal-tabs {
+        overflow-x: auto;
+    }
+
+    .modal-tab {
+        padding: 10px 14px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+}
+
+/* Small Mobile Phones */
+@media (max-width: 380px) {
+    :root {
+        --card-width: 240px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .profile-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .mobile-menu-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .quick-pill {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+
+    .quick-pill svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* Landscape Mode Adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    .modal-content {
+        max-height: 100vh;
+    }
+
+    .match-banner {
+        height: 100px;
+    }
+}
+
+/* Print Styles */
+@media print {
+
+    .header,
+    .ticker-bar,
+    .carousel-btn,
+    .mobile-menu-overlay,
+    .modal {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+}

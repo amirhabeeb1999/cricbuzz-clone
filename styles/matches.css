@@ -1,0 +1,296 @@
+/* Matches Section */
+.matches-section {
+    padding: 0 16px;
+    margin-bottom: 20px;
+}
+
+.matches-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carousel-btn {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: var(--header-bg);
+    color: white;
+    transform: scale(1.05);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.matches-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 8px 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    flex: 1;
+}
+
+.matches-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Match Card */
+.match-card {
+    min-width: var(--card-width);
+    max-width: var(--card-width);
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.match-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Match Banner */
+.match-banner {
+    height: 140px;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.match-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.match-format {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+}
+
+.match-format.t20 {
+    background: #e91e63;
+}
+
+.match-format.t20i {
+    background: #ff5722;
+}
+
+.match-format.odi {
+    background: #2196f3;
+}
+
+.match-format.test {
+    background: #9c27b0;
+}
+
+.watch-now-btn {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #ff5722;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 1;
+}
+
+.watch-now-btn svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* Match Info */
+.match-info {
+    padding: 12px 14px;
+}
+
+.match-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.team-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.team-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.team-flag {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.team-flag-emoji {
+    font-size: 16px;
+}
+
+.team-score {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.team-score.winner {
+    color: var(--result-green);
+}
+
+/* Match Status */
+.match-status {
+    font-size: 11px;
+    color: var(--text-muted);
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+}
+
+.match-status.result {
+    color: var(--result-green);
+    font-weight: 500;
+}
+
+.match-status.live {
+    color: var(--match-status-red);
+    font-weight: 600;
+}
+
+.match-status.upcoming {
+    color: var(--link-blue);
+}
+
+/* Match Actions */
+.match-actions {
+    display: flex;
+    border-top: 1px solid #eee;
+}
+
+.match-action-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-right: 1px solid #eee;
+    transition: all 0.2s;
+}
+
+.match-action-btn:last-child {
+    border-right: none;
+}
+
+.match-action-btn:hover {
+    background: #f5f5f5;
+    color: var(--header-bg);
+}
+
+/* Quick Access Section */
+.quick-access {
+    padding: 16px;
+    background: white;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.quick-access-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.quick-access-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quick-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.quick-pill svg {
+    color: var(--text-muted);
+}
+
+.quick-pill:hover {
+    border-color: var(--header-bg);
+    color: var(--header-bg);
+}
+
+.quick-pill:hover svg {
+    color: var(--header-bg);
+}
+
+.quick-pill.active {
+    background: var(--header-bg);
+    border-color: var(--header-bg);
+    color: white;
+}
+
+.quick-pill.active svg {
+    color: white;
+}

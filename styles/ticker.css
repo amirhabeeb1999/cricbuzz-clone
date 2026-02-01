@@ -1,0 +1,77 @@
+/* Match Ticker Bar */
+.ticker-bar {
+    background: var(--ticker-bg);
+    border-bottom: 1px solid var(--border-color);
+    height: var(--ticker-height);
+}
+
+.ticker-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.ticker-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding-right: 16px;
+    border-right: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.ticker-items {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    overflow-x: auto;
+    padding: 0 16px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.ticker-items::-webkit-scrollbar {
+    display: none;
+}
+
+.ticker-item {
+    font-size: 11px;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    background: white;
+    border-radius: 3px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.ticker-item:hover {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.ticker-item.active {
+    color: var(--header-bg);
+    font-weight: 600;
+}
+
+.ticker-all {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-left: 16px;
+    border-left: 1px solid var(--border-color);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.ticker-all:hover {
+    color: var(--header-bg);
+}

@@ -1,0 +1,409 @@
+/* News Section */
+.news-section {
+    padding: 20px 16px;
+}
+
+.news-container {
+    display: grid;
+    grid-template-columns: 200px 1fr 280px;
+    gap: 20px;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Latest News Sidebar */
+.latest-news {
+    padding: 16px;
+    border-right: 1px solid var(--border-color);
+}
+
+.latest-news-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--header-bg);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--header-bg);
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.news-item {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.news-item:hover .news-item-title {
+    color: var(--header-bg);
+}
+
+.news-item-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-item-time {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+/* Featured News */
+.featured-news {
+    padding: 16px;
+}
+
+.featured-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.featured-article {
+    cursor: pointer;
+}
+
+.featured-article:hover .featured-title {
+    color: var(--header-bg);
+}
+
+.featured-image {
+    width: 100%;
+    max-width: 450px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    background: #ddd;
+}
+
+.featured-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    transition: color 0.2s;
+}
+
+/* News Detail Content */
+.news-detail {
+    max-width: 700px;
+}
+
+.news-detail-header {
+    margin-bottom: 20px;
+}
+
+.news-detail-category {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--header-bg);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.news-detail-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.news-detail-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.news-detail-image {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.news-detail-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-primary);
+}
+
+.news-detail-body p {
+    margin-bottom: 16px;
+}
+
+/* Page Sections */
+.page-section {
+    display: none;
+    padding: 20px;
+    background: white;
+    margin: 16px;
+    border-radius: 4px;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--header-bg);
+}
+
+/* Schedule Page */
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.schedule-item:hover {
+    background: #f0f0f0;
+}
+
+.schedule-date {
+    width: 80px;
+    text-align: center;
+    padding-right: 16px;
+    border-right: 1px solid var(--border-color);
+}
+
+.schedule-day {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--header-bg);
+}
+
+.schedule-month {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.schedule-match {
+    flex: 1;
+    padding-left: 16px;
+}
+
+.schedule-teams {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.schedule-venue {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.schedule-time {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--header-bg);
+}
+
+/* Teams Grid */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.team-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.team-card:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.team-card-flag {
+    font-size: 32px;
+}
+
+.team-card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Series List */
+.series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.series-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.series-item:hover {
+    background: #f0f0f0;
+}
+
+.series-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.series-dates {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .latest-news {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .featured-image {
+        height: 200px;
+    }
+
+    .featured-videos {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+/* Featured Videos Section */
+.featured-videos {
+    padding: 16px;
+    border-left: 1px solid var(--border-color);
+}
+
+.featured-videos-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #c00;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #c00;
+}
+
+.video-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.video-item {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.video-item:hover .video-title {
+    color: var(--header-bg);
+}
+
+.video-thumbnail {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.video-thumbnail img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+}
+
+.video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.video-item:hover .video-play-btn {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.video-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-info {
+    padding: 0 4px;
+}

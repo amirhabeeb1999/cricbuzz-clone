@@ -1,0 +1,31 @@
+{
+  "name": "cricbuzz-clone",
+  "version": "1.0.0",
+  "description": "A pixel-perfect Cricbuzz replica with AI assistant",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "dev": "npx serve . -p 3000 --cors",
+    "build": "echo 'Static site - no build needed' && exit 0",
+    "preview": "npx serve . -p 5000"
+  },
+  "keywords": [
+    "cricbuzz",
+    "cricket",
+    "sports",
+    "live-scores",
+    "clone"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}
