@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yr - Pair med NRK og Meteorologisk institutt</title>
+    <meta name="description" content="Værvarsel for Norge og hele verden fra Yr og Meteorologisk institutt">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <svg class="yr-logo" viewBox="0 0 40 40" width="40" height="40">
+                    <circle cx="20" cy="20" r="18" fill="#0077c2" />
+                    <text x="9" y="28" fill="white" font-size="20" font-weight="bold">Yr</text>
+                </svg>
+                <span class="tagline">Et samarbeid mellom NRK og Meteorologisk institutt</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="header-btn" id="loginBtn" onclick="handleLogin()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                </svg>
+                <span>Logg på</span>
+            </button>
+            <button class="header-btn" id="searchBtn" onclick="handleSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <span>Søk</span>
+            </button>
+            <button class="header-btn" id="menuBtn" onclick="handleMenu()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+                <span>Meny</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" id="searchInput" placeholder="Søk etter sted..." oninput="handleSearchInput()">
+                <button class="close-search" onclick="closeSearch()">×</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- My Places Section -->
+        <section class="section">
+            <h2 class="section-title">Mine steder</h2>
+
+            <!-- Day Headers -->
+            <div class="day-headers">
+                <div class="place-name-header"></div>
+                <div class="day-header" id="day0Header">Mandag</div>
+                <div class="day-header" id="day1Header">Tirsdag</div>
+                <div class="day-header" id="day2Header">Onsdag</div>
+                <div class="day-header" id="day3Header">Torsdag</div>
+                <div class="actions-header"></div>
+            </div>
+
+            <!-- Cities List -->
+            <div class="cities-list" id="citiesList">
+                <!-- Cities will be rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn" id="kartBtn" onclick="handleActionButton('Kart')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18M9 21V9" />
+                </svg>
+                <span>Kart</span>
+            </button>
+            <button class="action-btn" id="farevarslerBtn" onclick="handleActionButton('Farevarsler')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span>Farevarsler</span>
+            </button>
+            <button class="action-btn" id="snodybderBtn" onclick="handleActionButton('Snødybder')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+                </svg>
+                <span>Snødybder</span>
+            </button>
+            <button class="action-btn" id="fjellovergangerBtn" onclick="handleActionButton('Fjelloverganger')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+                </svg>
+                <span>Fjelloverganger</span>
+            </button>
+        </div>
+
+        <!-- Latest from Meteorologists Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Siste fra meteorologene</h2>
+                <a href="#" class="see-more" onclick="handleSeeMore(event)">Se flere</a>
+            </div>
+
+            <div class="news-grid" id="newsGrid">
+                <!-- News cards will be rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Weather Stories Section -->
+        <section class="section">
+            <h2 class="section-title">Værsaker fra NRK</h2>
+            <div class="stories-grid" id="storiesGrid">
+                <!-- Stories will be rendered by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Other Services Section -->
+        <section class="section">
+            <h2 class="section-title">Andre tjenester fra Meteorologisk institutt</h2>
+            <div class="services-buttons">
+                <button class="service-btn" onclick="handleService('prognosekart')">
+                    <span>Meteorologens prognosekart</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                </button>
+                <button class="service-btn" onclick="handleService('tekstvarsel')">
+                    <span>Tekstvarsel for Norge</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                </button>
+                <button class="service-btn" onclick="handleService('satellittbilder')">
+                    <span>Satellittbilder</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-buttons">
+            <button class="footer-btn" onclick="handleFooter('hjelp')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span>Se alle hjelpeartikler</span>
+            </button>
+            <button class="footer-btn" onclick="handleFooter('kontakt')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>Kontakt oss</span>
+            </button>
+            <button class="footer-btn language-btn" onclick="handleLanguage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Choose language / velg språk</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Refresh Button (Fixed) -->
+    <button class="refresh-btn" id="refreshBtn" onclick="handleRefresh()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+        </svg>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

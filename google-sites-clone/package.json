@@ -1,0 +1,25 @@
+{
+    "name": "google-sites-clone",
+    "version": "1.0.0",
+    "description": "A pixel-perfect clone of Google Sites for portfolio creation",
+    "main": "index.html",
+    "scripts": {
+        "start": "http-server -p 3001 -o",
+        "dev": "http-server -p 3001 -o -c-1",
+        "build": "echo 'Static site - no build needed'",
+        "serve": "http-server -p 8080"
+    },
+    "keywords": [
+        "google-sites",
+        "portfolio",
+        "clone"
+    ],
+    "author": "Amir Habeeb",
+    "license": "MIT",
+    "dependencies": {
+        "http-server": "^14.1.1"
+    },
+    "engines": {
+        "node": ">=16.0.0"
+    }
+}
